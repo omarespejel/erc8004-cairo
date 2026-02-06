@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ERC-8004 Validation Request",
+  "type": "object",
+  "required": ["agentRegistry", "agentId", "validatorAddress", "createdAt", "validationType"],
+  "properties": {
+    "agentRegistry": { "type": "string" },
+    "agentId": { "type": "integer", "minimum": 0 },
+    "validatorAddress": { "type": "string" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "validationType": {
+      "type": "string",
+      "enum": ["crypto-economic", "tee-attestation", "zkml-proof"]
+    },
+    "reasoning": { "type": "string" },
+    "deadline": { "type": "string", "format": "date-time" },
+    "job": { "type": "object" },
+    "teeRequest": { "type": "object" },
+    "zkmlRequest": { "type": "object" },
+    "bounty": { "type": "object" },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "uri", "mimeType", "size"],
+        "properties": {
+          "name": { "type": "string" },
+          "uri": { "type": "string" },
+          "mimeType": { "type": "string" },
+          "size": { "type": "integer", "minimum": 0 },
+          "description": { "type": "string" },
+          "uploadedAt": { "type": "string", "format": "date-time" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
