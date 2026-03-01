@@ -24,3 +24,8 @@ contracts/**/.snfoundry_cache/
 
 # Internal (PR templates, etc.)
 **/PR_DESCRIPTION*.md
+
+# Generated LLM context bundles
+context*.xml
+repomix.*.json.bak
+repomix.*.json.tmp
